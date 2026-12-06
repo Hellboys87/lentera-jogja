@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #17100c; height: 100%; }
+body { display: flex; align-items: center; justify-content: center; font-family: Georgia, serif; }
+#stage { text-align: center; padding: 12px; }
+canvas#game {
+  width: min(96vw, 1280px);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  border: 4px solid #4a2f1d;
+  border-radius: 8px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.7);
+  background: #241610;
+  cursor: default;
+}
+#hint { color: #c9a876; font-size: 14px; margin: 10px 0 0; letter-spacing: 0.04em; }
