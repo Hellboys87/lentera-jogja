@@ -13,6 +13,8 @@ export function createState() {
       kettleHeard: false,
       doorHeard: false,
       finished: false,
+      darnoFarewellHeard: false,
+      darnoPostEndingSeen: false,
     },
     inventory: [],
     selectedItem: null,

@@ -2,7 +2,7 @@
 // with the mouse alone; using the wrong item gives a hint line, never a dead end.
 
 import { addItem } from './state.js';
-import { darnoGreeting, startDialogue, LINES } from './dialogue.js';
+import { darnoGreeting, darnoPostEnding, startDialogue, LINES } from './dialogue.js';
 
 export const HOTSPOTS = [
   { id: 'darno', name: 'Pak Darno', x: 545, y: 420, w: 95, h: 235, walkX: 505, walkY: 650 },
@@ -35,7 +35,17 @@ export function interact(state, hotspot) {
 
   switch (hotspot.id) {
     case 'darno': {
+      // Post-ending beat: once the lantern is lit, the ending is done, and Rara has already
+      // heard Pak Darno's "there it burns" line, talking to him once more plays a warm
+      // extra exchange about the gathering crowd and her mother's lantern pattern.
+      if (f.lanternLit && f.finished && f.darnoFarewellHeard && !f.darnoPostEndingSeen) {
+        f.darnoPostEndingSeen = true;
+        f.metDarno = true;
+        startDialogue(state, darnoPostEnding(state));
+        break;
+      }
       const lines = darnoGreeting(state);
+      if (f.finished) f.darnoFarewellHeard = true;
       f.metDarno = true;
       startDialogue(state, lines);
       break;

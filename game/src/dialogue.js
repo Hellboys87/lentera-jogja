@@ -20,6 +20,17 @@ export function darnoGreeting(state) {
   return [['Pak Darno', 'The oil can sits on my workbench, Rara. And check the crate by the hearth — old things hide there.']];
 }
 
+// Post-ending beat: played once when Rara talks to Pak Darno again after the great lantern
+// is lit, the ending exchange is done, and he has already given his "there it burns" line.
+export function darnoPostEnding(state) {
+  return [
+    ['Pak Darno', 'Hear that, Rara? The gamelan is tuning up and the crowd is already drifting in, all of them walking toward your light.'],
+    ['Pak Darno', 'Look close at the paper panels — that ring of little stars was painted by your mother, the year she turned your age. She said a lantern should carry its keeper\'s family in it.'],
+    ['Rara', 'Then she is here tonight too, Pak. In the light.'],
+    ['Pak Darno', 'She is, girl. She is. Now go — stand where they can see you. The keeper of the Lentera Agung should greet her market.'],
+  ];
+}
+
 export const LINES = {
   takeOil: [
     ['Rara', 'The oil can. Still warm from the sun.'],
